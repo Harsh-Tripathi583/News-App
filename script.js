@@ -1,11 +1,17 @@
-const API_KEY = "387ee925676445999ec96cdf6c1e4049";
-const url = "https://newsapi.org/v2/everything?q=";
 window.addEventListener("load", () => fetchNews("India"));
 async function fetchNews(query) {
-    const res = await fetch(`${url}${query}&apiKey=${API_KEY}`);
-    const data = await res.json();
-    console.log(data);
-    bindData(data.articles);
+    try {
+        const res = await fetch(`/api/news?q=${encodeURIComponent(query)}`);
+        if (!res.ok) {
+            throw new Error(`News request failed with status ${res.status}`);
+        }
+        const data = await res.json();
+        console.log(data);
+        bindData(data.articles || []);
+    } catch (error) {
+        console.error("Failed to fetch news:", error);
+        bindData([]);
+    }
 }
 function bindData(articles) {
     const cardsContainer = document.getElementById("cards-container");
