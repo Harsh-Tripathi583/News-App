@@ -179,3 +179,43 @@ main {
 .news-source{
     margin-block: 12px;
 }
+
+/* Tablet */
+@media (max-width: 900px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+        padding-inline: 15px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .main-nav {
+        padding-inline: 15px;
+    }
+
+    .nav-links ul {
+        gap: 10px;
+    }
+
+    .search-bar {
+        display: none;
+    }
+
+    main {
+        margin-top: 80px;
+    }
+}
